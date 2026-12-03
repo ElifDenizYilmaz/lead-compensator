@@ -46,9 +46,21 @@ Gc(s) = 16 (s + 4) / (s + 8)        →   closed-loop poles at  s = −4 ± j6.9
 - Screw terminals for supply and input, test points for r, y₁, y₂ and GND
 - 0.61 mm tracks, 0.51 mm minimum clearance
 
-![PCB layout](docs/pcb_layout.jpg)
+| Board (rendered from the Gerber files) | Layout in Fusion |
+|---|---|
+| ![PCB render](docs/pcb_render.png) | ![PCB layout](docs/pcb_layout.jpg) |
+
+Full schematic of both loops, power input and test points:
+
+![Schematic](docs/schematic.png)
 
 **4. Measurement** on a Rigol DS1072CA, ±15 V supply, 0.5 V square wave with a 10 s period as the step input.
+
+| Uncompensated (yellow: y₂, blue: r) | Lead (yellow: r, blue: y₁) |
+|---|---|
+| ![](docs/scope_uncompensated.jpg) | ![](docs/scope_compensated.jpg) |
+
+Both outputs together (yellow: y₂, blue: y₁). The lead loop rises much faster and overshoots by about 17 %; the uncompensated loop rises slowly without overshoot:
 
 ![Oscilloscope: both loops](docs/scope_both_loops.jpg)
 
